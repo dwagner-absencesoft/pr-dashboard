@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-01-15T17:05:00.000Z",
+  "errors": ["Jira: HTTP 401 (example error: the dashboard still renders everything else)"],
+  "prs": [
+    {
+      "repo": "acme/web-app", "number": 412, "title": "Add CSV export to reports page", "url": "https://github.com/acme/web-app/pull/412",
+      "branch": "feature/PROJ-101-csv-export", "sha": "aaa111", "isDraft": false, "mergeable": "MERGEABLE", "reviewDecision": "REVIEW_REQUIRED",
+      "tickets": ["PROJ-101"], "jira": [{ "key": "PROJ-101", "url": "https://example.atlassian.net/browse/PROJ-101", "status": "Code Review", "assignee": "Alex Doe" }],
+      "checks": [
+        { "name": "build", "workflow": "CI", "state": "SUCCESS", "url": "https://github.com/acme/web-app/actions/runs/1", "runId": "1" },
+        { "name": "unit-tests", "workflow": "CI", "state": "FAILURE", "url": "https://github.com/acme/web-app/actions/runs/2", "runId": "2",
+          "classification": { "kind": "REAL", "reason": "AssertionError: expected 3 rows, got 2", "location": "src/reports/export.test.ts:48" } }
+      ],
+      "reviewers": [{ "login": "sam-reviewer", "state": "PENDING", "bot": false }],
+      "threads": { "human": 0, "bot": 2 }, "env": { "url": "https://pr-412.preview.example.com", "code": 302, "healthy": true }, "rerun": null
+    },
+    {
+      "repo": "acme/web-app", "number": 398, "title": "Upgrade date library", "url": "https://github.com/acme/web-app/pull/398",
+      "branch": "chore/PROJ-88-date-lib", "sha": "bbb222", "isDraft": false, "mergeable": "MERGEABLE", "reviewDecision": "APPROVED",
+      "tickets": ["PROJ-88"], "jira": [{ "key": "PROJ-88", "url": "https://example.atlassian.net/browse/PROJ-88", "status": "Ready to Merge", "assignee": "Alex Doe" }],
+      "checks": [
+        { "name": "build", "workflow": "CI", "state": "SUCCESS", "url": "https://github.com/acme/web-app/actions/runs/3", "runId": "3" },
+        { "name": "e2e", "workflow": "CI", "state": "SUCCESS", "url": "https://github.com/acme/web-app/actions/runs/3", "runId": "3" }
+      ],
+      "reviewers": [{ "login": "sam-reviewer", "state": "APPROVED", "bot": false }, { "login": "copilot-pull-request-reviewer", "state": "COMMENTED", "bot": true }],
+      "threads": { "human": 0, "bot": 0 }, "env": null, "rerun": null
+    },
+    {
+      "repo": "acme/web-app", "number": 405, "title": "Refactor auth middleware", "url": "https://github.com/acme/web-app/pull/405",
+      "branch": "refactor/PROJ-95-auth", "sha": "ccc333", "isDraft": false, "mergeable": "CONFLICTING", "reviewDecision": "CHANGES_REQUESTED",
+      "tickets": ["PROJ-95"], "jira": [{ "key": "PROJ-95", "url": "https://example.atlassian.net/browse/PROJ-95", "status": "In Progress", "assignee": "Alex Doe" }],
+      "checks": [
+        { "name": "e2e", "workflow": "CI", "state": "FAILURE", "url": "https://github.com/acme/web-app/actions/runs/4", "runId": "4",
+          "classification": { "kind": "INFRA", "reason": "Unable to download artifact(s): Artifact not found for name: build-output" } }
+      ],
+      "reviewers": [{ "login": "jo-lead", "state": "CHANGES_REQUESTED", "bot": false }],
+      "threads": { "human": 3, "bot": 0 }, "env": { "url": "https://pr-405.preview.example.com", "code": 503, "healthy": false },
+      "rerun": { "runIds": ["4"], "triggered": true }
+    },
+    {
+      "repo": "acme/infra", "number": 77, "title": "Bump runner image", "url": "https://github.com/acme/infra/pull/77",
+      "branch": "bump-runner", "sha": "ddd444", "isDraft": true, "mergeable": "MERGEABLE", "reviewDecision": null,
+      "tickets": [], "jira": [],
+      "checks": [{ "name": "lint", "workflow": "CI", "state": "IN_PROGRESS", "url": "https://github.com/acme/infra/actions/runs/5", "runId": "5" }],
+      "reviewers": [], "threads": { "human": 0, "bot": 0 }, "env": null, "rerun": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "My open pull requests",
+  "repos": ["your-org/your-repo", "your-org/another-repo"],
+  "author": "@me",
+  "ticketPattern": "[A-Z][A-Z0-9]+-\\d+",
+  "jira": { "baseUrl": "https://your-company.atlassian.net" },
+  "env": {
+    "urlPattern": "https?://[^\\s)\"'<>\\]`|]*(?:ephemeral|preview|review-app)[^\\s)\"'<>\\]`|]*",
+    "healthyCodes": [200, 301, 302, 401]
+  },
+  "botReviewers": ["copilot", "dependabot", "github-actions", "coderabbit", "sonarcloud"],
+  "rerun": false,
+  "timeZone": null,
+  "refreshSeconds": 1800,
+  "output": "out/dashboard.html",
+  "rerunStateFile": "out/reruns.json"
+}

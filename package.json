@@ -1,0 +1,13 @@
+{
+  "name": "pr-dashboard",
+  "version": "1.0.0",
+  "description": "A self-refreshing HTML dashboard of your open GitHub pull requests: CI failures, reviews, Jira status, preview environments and what to do next.",
+  "private": true,
+  "bin": { "pr-dashboard": "pr-dashboard.js" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node pr-dashboard.js",
+    "demo": "node pr-dashboard.js --config config.example.json --from-json examples/sample-data.json --open",
+    "test": "node --test"
+  }
+}
