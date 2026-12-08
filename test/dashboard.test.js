@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { classifyLog } = require('../lib/classify');
 const { actions, health } = require('../lib/actions');
-const { latestChecks } = require('../lib/collect');
+const { latestChecks, ticketsIn } = require('../lib/collect');
 const { render } = require('../lib/render');
 const sample = require('../examples/sample-data.json');
 
@@ -26,6 +26,12 @@ test('classifies artifact and network failures as INFRA', () => {
 
 test('anything else is UNKNOWN', () => {
   assert.strictEqual(classifyLog(log(['Process completed with exit code 1.'])).kind, 'UNKNOWN');
+});
+
+test('ticket keys come from uppercase keys only', () => {
+  const pattern = '[A-Z][A-Z0-9]+-\\d+';
+  assert.deepStrictEqual(ticketsIn('feature/PROJ-101-x PROJ-101: Add export', pattern), ['PROJ-101']);
+  assert.deepStrictEqual(ticketsIn('chore/bump-node-22 fix-123', pattern), []);
 });
 
 test('latestChecks keeps only the newest run of each check', () => {

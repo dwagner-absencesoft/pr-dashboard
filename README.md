@@ -42,7 +42,7 @@ The dashboard is written to `out/dashboard.html`.
 | `repos` | (required) | `["owner/name", ...]` |
 | `title` | `My open pull requests` | Page heading |
 | `author` | `@me` | Whose PRs to list (any `gh pr list --author` value) |
-| `ticketPattern` | `[A-Z][A-Z0-9]+-\d+` | Regex for ticket keys in the branch name or title, for example `PROJ-\d+` |
+| `ticketPattern` | `[A-Z][A-Z0-9]+-\d+` | Case-sensitive regex for ticket keys in the branch name or title, for example `PROJ-\d+` |
 | `jira.baseUrl` | none | For example `https://your-company.atlassian.net`. Leave it out to turn Jira off |
 | `env.urlPattern` | none | Regex for preview-environment URLs in PR comments. The last match is checked |
 | `env.healthyCodes` | any status < 400 | Statuses that count as healthy, for example `[200, 302]` when the env redirects to a login page |
